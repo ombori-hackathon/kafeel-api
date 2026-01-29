@@ -1,6 +1,6 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Depends, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
@@ -13,9 +13,17 @@ def seed_database(db: Session):
     """Seed the database with sample items if empty"""
     if db.query(ItemModel).count() == 0:
         sample_items = [
-            ItemModel(name="Widget", description="A useful widget for your desk", price=9.99),
-            ItemModel(name="Gadget", description="A fancy gadget with buttons", price=19.99),
-            ItemModel(name="Gizmo", description="An amazing gizmo that does things", price=29.99),
+            ItemModel(
+                name="Widget", description="A useful widget for your desk", price=9.99
+            ),
+            ItemModel(
+                name="Gadget", description="A fancy gadget with buttons", price=19.99
+            ),
+            ItemModel(
+                name="Gizmo",
+                description="An amazing gizmo that does things",
+                price=29.99,
+            ),
         ]
         db.add_all(sample_items)
         db.commit()
